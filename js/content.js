@@ -9,7 +9,7 @@ window.PORTFOLIO = {
   name: "Zein Azzam",
   shortName: "Zein",
   role: "Web & mobile developer, IT technician",
-  tagline: "Developer in Damour, Lebanon. Mostly React Native, Next.js and Firebase.",
+  tagline: "Developer and IT technician in Damour, Lebanon.",
   location: "Damour, Lebanon",
   email: "zein.azzam@outlook.com",
   photo: "assets/img/zein.jpg",
@@ -23,10 +23,10 @@ window.PORTFOLIO = {
   ],
 
   bio: [
-    "I'm Zein. I've done web development for four years and React Native with Expo for one.",
-    "Up for Grabs is the project I know best. Restaurants, bakeries and cafes sell their end-of-day surplus as discounted bags, and people reserve one in the app and pick it up. I built the React Native app, the Next.js dashboard the businesses use and the Cloud Functions behind both. It's on Google Play.",
-    "I also work with hardware. I'm an IT technician at Tech Dragon LB, and I run Reinit, which repairs and resells laptops.",
-    "I studied Computer Science at Beirut Arab University, with an Erasmus+ semester at Sapienza in Rome in 2025."
+    "I'm Zein. I build websites and mobile apps, and I fix computers.",
+    "I've done web development for four years: front ends and dashboards in React, Next.js and Angular, and backends in NestJS, .NET and Firebase. For the past year I've also built mobile apps with React Native and Expo.",
+    "On the hardware side, I work as an IT technician at Tech Dragon LB and run Reinit, my own laptop repair business.",
+    "I studied Computer Science at Beirut Arab University and spent a semester at Sapienza in Rome on Erasmus+."
   ],
 
   facts: [
@@ -36,11 +36,57 @@ window.PORTFOLIO = {
     ["Studied", "B.S. Computer Science, BAU"]
   ],
 
-  now: [
-    "Building and maintaining Up for Grabs (React Native, Expo, Firebase)",
-    "IT technician at Tech Dragon LB",
-    "Running Reinit (reinit.it.com)",
-    "Open to developer roles and freelance web or mobile work"
+  /* News window: newest first is automatic (sorted by date).
+     date: "YYYY-MM-DD", "YYYY-MM" or "YYYY". body: paragraphs. link is optional. */
+  news: [
+    {
+      id: "portfolio", date: "2026-12-09", title: "New portfolio",
+      body: [
+        "This site replaces my old WordPress portfolio. It's plain HTML, CSS and JavaScript, with no framework and no build step.",
+        "The code is on GitHub if you want to look at how the windows work."
+      ],
+      link: { url: "https://github.com/znxaz/znxaz.github.io", label: "View the code" }
+    },
+    {
+      id: "git-workshop", date: "2026-12-03", title: "Git and GitHub workshop at BAU",
+      body: [
+        "I ran a five-day Git and GitHub workshop at Beirut Arab University for about 50 students. It ran Wednesday to Friday, 25 to 27 November, then Wednesday and Thursday, 2 and 3 December.",
+        "Most of them started as beginners. We began with how Git works: commits, the staging area, branches and history. Then everyone set Git up on their own laptop.",
+        "For practice they used a browser-based Git lab I built for the course. It shows the same output real Git does, so nothing looks different when they move to a terminal.",
+        "By the end they were working in teams on a shared project on GitHub. The aim was for each of them to leave able to use Git and GitHub on their own, and to understand what the commands are doing."
+      ]
+    },
+    {
+      id: "erasmus-day", date: "2026-12-03", title: "Speaking at Erasmus+ Day at BAU",
+      body: [
+        "On Thursday 3 December I spoke at Erasmus+ Day at Beirut Arab University.",
+        "I talked about my exchange semester at Sapienza University of Rome in 2025, for students who are thinking of applying."
+      ]
+    },
+    {
+      id: "pitch", date: "2026-11", title: "Pitching Up for Grabs at Pitch. Connect. Invest.",
+      body: [
+        "In November I pitched Up for Grabs at Pitch. Connect. Invest., an event Berytech organised with the Kingdom of the Netherlands on the Beirut waterfront. It opened Global Entrepreneurship Week 2026 in Lebanon.",
+        "Eleven startups pitched. The audience was a few hundred people: founders, investors, government ministers, and the Dutch and US ambassadors.",
+        "I presented the app, where restaurants, bakeries and cafes sell their end-of-day surplus as discounted bags. After the pitches I talked with investors, officials and politicians about Up for Grabs."
+      ],
+      link: { url: "https://upforgrabsapp.com", label: "Visit upforgrabsapp.com" }
+    },
+    {
+      id: "techdragon", date: "2026-07", title: "Started at Tech Dragon LB",
+      body: ["In July I started as an IT technician at Tech Dragon LB."]
+    },
+    {
+      id: "reinit", date: "2026-02", title: "Started Reinit",
+      body: [
+        "In February I started Reinit, a laptop repair business. It repairs and upgrades laptops, recovers data, and buys and sells used machines."
+      ],
+      link: { url: "https://reinit.it.com", label: "Visit reinit.it.com" }
+    },
+    {
+      id: "erasmus", date: "2025", title: "Erasmus+ semester in Rome",
+      body: ["I spent a semester at Sapienza Università di Roma on an Erasmus+ exchange."]
+    }
   ],
 
   /* Skills are shown in the "System Properties" window (My Computer icon). */
@@ -230,5 +276,5 @@ window.PORTFOLIO = {
     { name: "DataAnalyzer.cpp (2023)", note: "Sums, averages, medians and shuffles numbers from a file. Retired." }
   ],
 
-  readme: "Hi, I'm Zein.\r\n\r\nThis is my portfolio. It looks like an old computer because I like old computers.\r\n\r\nHow to use it:\r\n  - Double-click an icon (one tap on a phone) to open it.\r\n  - Drag windows by the blue bar. Double-click the bar to maximise.\r\n  - Click start for everything, or press Ctrl+K and type what you want.\r\n  - Right-click the desktop to change the wallpaper.\r\n  - In a hurry? Email zein.azzam@outlook.com.\r\n\r\nWhere to start:\r\n  My Projects > Up for Grabs\r\n  My Computer > skills\r\n  Reinit > the repair side\r\n\r\nZein"
+  readme: "Hi, I'm Zein.\r\n\r\nThis is my portfolio. It looks like an old computer because I like old computers.\r\n\r\nHow to use it:\r\n  - Double-click an icon (one tap on a phone) to open it.\r\n  - Drag windows by the blue bar. Double-click the bar to maximise.\r\n  - Click start for everything, or press Ctrl+K and type what you want.\r\n  - Right-click the desktop to change the wallpaper.\r\n  - News has what I've been working on lately.\r\n  - In a hurry? Email zein.azzam@outlook.com.\r\n\r\nWhere to start:\r\n  News > what I did recently\r\n  My Projects > Up for Grabs\r\n  My Computer > skills\r\n  Reinit > the repair side\r\n\r\nZein"
 };

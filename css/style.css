@@ -125,11 +125,11 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: #3c7fb1
   padding: 8px 24px 8px 8px; border: 0; border-radius: 8px;
   background: transparent; cursor: pointer; text-align: left;
 }
-.user-tile img { width: 64px; height: 64px; border: 2px solid #fff; border-radius: 5px; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+.user-tile .ut-pic { width: 64px; height: 64px; flex: none; padding: 4px; background: #fff; border: 2px solid #fff; border-radius: 5px; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
 .user-tile b { display: block; font: 20px var(--title); color: #fff; }
 .user-tile small { display: block; font-size: 12px; color: #d7e3ff; margin-top: 3px; }
 .user-tile:hover, .user-tile:focus-visible { background: linear-gradient(90deg, #00309c 0%, rgba(0,48,156,.4) 80%, transparent); outline: none; }
-.user-tile:hover img, .user-tile:focus-visible img { border-color: #ffcc3d; }
+.user-tile:hover .ut-pic, .user-tile:focus-visible .ut-pic { border-color: #ffcc3d; }
 .wl-welcome { display: none; position: absolute; left: 18%; top: 50%; transform: translateY(-50%); margin: 0; font: italic bold 56px var(--title); text-shadow: 2px 2px 4px rgba(0,0,0,.3); }
 .welcome.logging-in .wl-left, .welcome.logging-in .wl-right, .welcome.logging-in .wl-divider { visibility: hidden; }
 .welcome.logging-in .wl-welcome { display: block; }
@@ -561,6 +561,27 @@ body.dimmed .desktop, body.dimmed .taskbar { filter: grayscale(1) brightness(.9)
 .notepad textarea { flex: 1; width: 100%; border: 0; border-top: 1px solid #d6d2c2; resize: none; font: 13px/1.45 var(--mono); padding: 4px 6px; }
 .notepad textarea:focus { box-shadow: none; }
 
+/* ================================ News ================================ */
+.news { display: flex; flex-direction: column; height: 100%; background: #fff; }
+.news-head, .news-item { display: grid; grid-template-columns: 1fr 96px; gap: 8px; }
+.news-head { font-size: 11px; background: linear-gradient(180deg, #fff, #ebeadb); border-bottom: 2px solid #d6d2c2; }
+.news-head span { padding: 3px 8px; }
+.news-head span + span { border-left: 1px solid #d6d2c2; }
+.news-list { flex: none; max-height: 38%; overflow-y: auto; margin: 0; padding: 0; list-style: none; border-bottom: 3px double #d6d2c2; }
+.news-item { width: 100%; padding: 3px 8px; border: 0; background: none; text-align: left; font-size: 11px; cursor: pointer; align-items: center; }
+.news-item:hover { background: #eef3fc; }
+.news-item[aria-pressed="true"] { background: var(--select); color: #fff; }
+.news-item.unread { font-weight: bold; }
+.ni-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ni-title svg { flex: none; }
+.news-post { flex: 1; min-height: 0; overflow-y: auto; outline: none; user-select: text; }
+.np-head { padding: 6px 10px; background: #f4f3ee; border-bottom: 1px solid #d6d2c2; font-size: 11px; }
+.np-head p { margin: 1px 0; }
+.np-body { padding: 10px 14px 14px; font-size: 13px; line-height: 1.55; }
+.np-body h2 { margin: 0 0 8px; font: bold 16px var(--title); color: #1d3f91; }
+.np-body p { margin: 0 0 10px; max-width: 62ch; }
+.news-latest span { color: #666; font-size: 11px; }
+
 /* ================================ Display properties ================================ */
 .dp { padding: 8px 10px 10px; display: flex; flex-direction: column; height: 100%; }
 .dp-tabs { display: flex; gap: 0; border-bottom: 1px solid #919b9c; padding-left: 4px; }
@@ -593,6 +614,10 @@ body.dimmed .desktop, body.dimmed .taskbar { filter: grayscale(1) brightness(.9)
   .window .resize, .window:not(.dialog) .tb-max { display: none; }
   .window.dialog { width: calc(100% - 24px) !important; max-width: 420px; left: 0 !important; right: 0; margin: 0 auto; }
   .task { flex-basis: 44px; justify-content: center; }
+  .news-item { min-height: 40px; font-size: 13px; padding: 6px 10px; }
+  .news-head, .news-item { grid-template-columns: 1fr 78px; }
+  .np-head { font-size: 12px; }
+  .news-latest .linkbtn { display: inline-block; padding: 6px 0; }
   .task span { display: none; }
   .start-btn { padding-right: 14px; margin-right: 4px; }
   .startmenu { width: 100%; border-radius: 0; }

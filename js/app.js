@@ -34,6 +34,7 @@
      ------------------------------------------------------------------ */
   const APPS = {
     about:     { title: 'About Me', icon: 'user', w: 720, h: 560, render: renderAbout },
+    news:      { title: 'News', icon: 'news', w: 640, h: 500, render: renderNews, mount: mountNews },
     system:    { title: 'System Properties', icon: 'computer', w: 460, h: 500, render: renderSystem, mount: mountSystem, noMax: true, resizable: false },
     reinit:    { title: 'Reinit - Laptop Repair', icon: 'laptop', w: 640, h: 500, render: renderReinit },
     projects:  { title: 'My Projects', icon: 'folder', w: 780, h: 500, render: renderProjects, mount: mountProjects },
@@ -46,7 +47,7 @@
   };
 
   const DESKTOP_ICONS = [
-    ['system', 'My Computer'], ['about', 'About Me'], ['projects', 'My Projects'], ['resume', 'Resume'],
+    ['system', 'My Computer'], ['about', 'About Me'], ['news', 'News'], ['projects', 'My Projects'], ['resume', 'Resume'],
     ['contact', 'Contact Me'], ['reinit', 'Reinit'],
     ['readme', 'readme.txt'], ['bin', 'Recycle Bin']
   ];
@@ -243,6 +244,7 @@
     hideCtx();
     if (!id) return;
     if (id.startsWith('project:')) return openProject(id.slice(8));
+    if (id.startsWith('news:')) { const w = openApp('news'); if (w) showPost(w.el, id.slice(5)); return w; }
     if (wins.has(id)) return openWindow(id);
     const a = APPS[id];
     if (!a) return;
@@ -316,6 +318,7 @@
           ${left('resume', 'Resume', 'Experience and education')}
           <li class="sm-sep" role="separator"></li>
           ${left('about', 'About Me')}
+          ${left('news', 'News')}
           ${left('contact', 'Contact Me')}
           ${left('reinit', 'Reinit')}
           ${left('readme', 'readme.txt')}
@@ -449,8 +452,8 @@
       <div class="about-main">
         <p class="lede">${esc(P.tagline)}</p>
         ${P.bio.map((p) => `<p>${esc(p)}</p>`).join('')}
-        <fieldset class="group"><legend>Right now</legend>
-          <ul class="plain-list">${P.now.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+        <fieldset class="group"><legend>Latest news</legend>
+          <ul class="plain-list news-latest">${newsSorted().slice(0, 3).map((n) => `<li><button type="button" class="linkbtn" data-open="news:${esc(n.id)}">${esc(n.title)}</button> <span>${esc(fmtDate(n.date))}</span></li>`).join('')}</ul>
         </fieldset>
         <p class="see-also">Skills are in <button type="button" class="linkbtn" data-open="system">My Computer</button>.
           The repair side is under <button type="button" class="linkbtn" data-open="reinit">Reinit</button>.</p>
@@ -461,6 +464,58 @@
         </div>
       </div>
     </div>`;
+  }
+
+  /* ---------- News ---------- */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fmtDate = (d) => { const [y, m, day] = String(d).split('-'); return [day && +day, m && MONTHS[m - 1], y].filter(Boolean).join(' '); };
+  const newsSorted = () => [...(P.news || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const newsRead = new Set((() => { try { return JSON.parse(localStorage.getItem('xp-news-read')) || []; } catch { return []; } })());
+
+  function renderNews() {
+    const list = newsSorted();
+    return `<div class="news">
+      <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+      <div class="news-head" aria-hidden="true"><span>Subject</span><span>Date</span></div>
+      <ul class="news-list" aria-label="Posts">${list.map((n) => `<li><button type="button" class="news-item${newsRead.has(n.id) ? '' : ' unread'}" data-post="${esc(n.id)}" aria-pressed="false">
+        <span class="ni-title">${ico('news', 16)}${esc(n.title)}</span><span class="ni-date">${esc(fmtDate(n.date))}</span></button></li>`).join('')}</ul>
+      <article class="news-post" tabindex="-1"></article>
+      <div class="statusbar"><span>${list.length} posts</span></div>
+    </div>`;
+  }
+
+  function mountNews(el) {
+    $('.news-list', el).addEventListener('click', (e) => {
+      const b = e.target.closest('[data-post]');
+      if (b) showPost(el, b.dataset.post);
+    });
+    const first = newsSorted()[0];
+    if (first) showPost(el, first.id, true);
+  }
+
+  function showPost(el, id, quiet) {
+    const n = (P.news || []).find((x) => x.id === id);
+    if (!n) return;
+    $$('.news-item', el).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.post === id)));
+    const item = $(`.news-item[data-post="${CSS.escape(id)}"]`, el);
+    if (!quiet) {
+      item?.classList.remove('unread');
+      newsRead.add(id);
+      try { localStorage.setItem('xp-news-read', JSON.stringify([...newsRead])); } catch { /* ignore */ }
+    }
+    item?.scrollIntoView({ block: 'nearest' });
+    const post = $('.news-post', el);
+    post.innerHTML = `<div class="np-head">
+        <p><b>From:</b> ${esc(P.name)}</p>
+        <p><b>Date:</b> ${esc(fmtDate(n.date))}</p>
+        <p><b>Subject:</b> ${esc(n.title)}</p>
+      </div>
+      <div class="np-body">
+        <h2>${esc(n.title)}</h2>
+        ${(n.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+        ${n.link ? `<p><a class="btn" href="${esc(n.link.url)}" target="_blank" rel="noopener noreferrer">${esc(n.link.label || n.link.url)}</a></p>` : ''}
+      </div>`;
+    post.scrollTop = 0;
   }
 
   /* ---------- System Properties (skills) ---------- */
@@ -782,6 +837,7 @@
   /* ---------- Run (command palette) ---------- */
   const COMMANDS = {
     about: 'about', me: 'about', 'about me': 'about', bio: 'about',
+    news: 'news', blog: 'news', updates: 'news', 'what\'s new': 'news', latest: 'news',
     projects: 'projects', 'my projects': 'projects', work: 'projects', portfolio: 'projects',
     resume: 'resume', cv: 'resume', 'resume.doc': 'resume', wordpad: 'resume',
     contact: 'contact', mail: 'contact', email: 'contact', outlook: 'contact', hire: 'contact',
