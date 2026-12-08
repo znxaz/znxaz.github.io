@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b8c8c"/><stop offset="1" stop-color="#9fdcdc"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <path d="M144 420 l144 -156 l96 84.00000000000001 l112.00000000000001 -120 l160 192 z" fill="#fff" opacity=".55"/>
+       <circle cx="576" cy="168.00000000000003" r="42.00000000000001" fill="#fff" opacity=".7"/>
+  <rect x="0" y="457" width="800" height="143" fill="#000" opacity=".35"/>
+  <text x="400" y="525.75" font-family="Tahoma, Verdana, sans-serif" font-size="55" font-weight="bold" fill="#fff" text-anchor="middle">FRIDGE INVENTORY</text>
+  <text x="400" y="575.25" font-family="Tahoma, Verdana, sans-serif" font-size="30" fill="#fff" text-anchor="middle" opacity=".9">screenshot goes here: assets/img/project-fridge.svg</text>
+</svg>
